@@ -27,6 +27,9 @@
         a { color: #9A7B3F; }
         ul { padding-left: 22px; }
         li { margin-bottom: 6px; }
+        table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 12px 0; }
+        th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #e4dcc8; }
+        th { background: #faf6ee; font-weight: 600; }
         .disclaimer {
             margin-top: 48px;
             padding-top: 20px;
@@ -34,79 +37,99 @@
             font-size: 13px;
             color: #6b6b70;
         }
+        @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border: none; padding: 2px 0; } tr { border-bottom: 1px solid #e4dcc8; padding: 10px 0; } td:first-child { font-weight: 600; } }
     </style>
 </head>
 <body>
     <h1>Privacy Policy</h1>
-    <p class="app-name">VeriBag · Handbag Reference Guide</p>
-    <p class="date">Effective date: April 19, 2026</p>
+    <p class="app-name">VeriBag · Sell and buy pre-owned designer bags</p>
+    <p class="date">Last updated: December 9, 2026 · applies to VeriBag 2.0 and later</p>
 
     <div class="highlight">
-        <strong>Summary:</strong> VeriBag keeps your scan history and saved reports on your device. Photos are sent to our analysis service only for the ~30-second scan and are not retained. No account is required. No analytics, no ad trackers.
+        <strong>Summary:</strong> VeriBag has no account and no sign-up. Your seller cards (photos and the details you confirm) are stored on our server until you delete them. When you ask for it, photos go to OpenAI and questions go to DeepSeek through our server to give you an answer. No ads, no tracking, no selling of data. Settings → Access and data → «Delete all my data» removes everything we hold about you.
     </div>
 
-    <h2>1. Overview</h2>
-    <p>VeriBag is an independent photo-based reference checklist for luxury handbags. It compares photos you submit against documented reference patterns and returns a structured report with 22 per-checkpoint notes, market price comparables, and a shareable verify link. VeriBag is not an authentication service and is not affiliated with or endorsed by any luxury brand.</p>
+    <p>VeriBag helps you sell and buy pre-owned designer bags: a seller card with your own photos that buyers open by link or QR code, an AI expert that answers questions about a bag or a listing, and price ranges from marketplace listings. VeriBag is a reference tool. It does not authenticate bags and does not tell you whether a bag is genuine.</p>
 
-    <h2>2. Data Stored on Your Device</h2>
-    <p>The following data is stored <strong>locally on your device only</strong> using Apple's SwiftData framework and never leaves your device unless you explicitly share it:</p>
+    <h2>1. No account</h2>
+    <p>VeriBag does not ask for your name, email address or phone number. The app creates a random device key, stored in the iPhone Keychain, that ties your cards, consent and requests to your iPhone. When you subscribe, Apple and RevenueCat use an anonymous app user ID so your subscription can be checked and restored.</p>
+
+    <h2>2. Consent before anything is sent</h2>
+    <p>After you start a trial or subscribe, the app shows one consent screen with three boxes: reference guidance, AI help when you ask for it, and storage of your cards and photos until you delete them. «What's shared» next to each box lists the providers, the data and how long it is kept, before you agree. If you do not agree, VeriBag opens a limited version with prices only, and nothing from the features below is sent. We keep the consent choice, its version and time, so we can show the screen again when what we send or to whom changes.</p>
+
+    <h2>3. What we process and why</h2>
+    <table>
+        <thead><tr><th>Data</th><th>When</th><th>Who processes it</th><th>How long it is kept</th></tr></thead>
+        <tbody>
+        <tr><td>Photos of your bag and the details you confirm (model, size, material, color, condition, what's included, price, your comment)</td><td>You create or edit a seller card</td><td>Our server on Cloudflare (database and photo storage). Photos are resized and re-saved without their original metadata before upload.</td><td>Until you delete the card or all your data</td></tr>
+        <tr><td>Public buyer page with those photos and details</td><td>Only when you create a link for buyers</td><td>Cloudflare</td><td>Until you switch the link off or delete the card</td></tr>
+        <tr><td>Labels you give personal links (for example «buyer from Poshmark»)</td><td>You create a personal link</td><td>Cloudflare. Buyers do not see the label.</td><td>Until the card is deleted</td></tr>
+        <tr><td>A bag photo to suggest the model</td><td>You ask for it</td><td>OpenAI, through our server</td><td>Not stored on our server. A copy stays on your iPhone until you remove the bag.</td></tr>
+        <tr><td>Up to four screenshots of a listing</td><td>You ask to read a listing</td><td>OpenAI, through our server</td><td>Screenshots are not stored on our server. The details read from them (model, price, the seller's words) are kept until you remove the listing from your list, so reading the same screenshots again is free.</td></tr>
+        <tr><td>Up to four photos of a bag with its model, for a photo review</td><td>You ask for it</td><td>OpenAI, through our server</td><td>Neither photos nor the result are stored on our server. They stay on your iPhone until you remove the bag.</td></tr>
+        <tr><td>Your question, the bag details and a short chat history; for a listing draft, the filled fields of your card</td><td>You ask the AI expert or draft a listing</td><td>DeepSeek, through our server. Photos, links and contacts are not sent.</td><td>The answer is kept on our server for 7 days so a repeated request does not count against your limit. The conversation stays on your iPhone.</td></tr>
+        <tr><td>Brand, model and size</td><td>You ask for fresh prices</td><td>Our price service, which reads public marketplace pages through Context.dev. Nothing personal is sent.</td><td>Price ranges per model are kept to build price history</td></tr>
+        <tr><td>Request counts</td><td>Each AI or price request</td><td>Cloudflare</td><td>Used for daily and weekly limits; deleted with all your data (an anonymous total of usage may remain)</td></tr>
+        <tr><td>A report on an AI answer</td><td>You tap «Report»</td><td>Our server: only the answer's ID and the reason you chose</td><td>Kept to handle the report</td></tr>
+        <tr><td>Subscription status</td><td>You start a trial or subscribe</td><td>Apple and RevenueCat (anonymous app user ID). We never receive your payment card or Apple ID.</td><td>Under Apple's and RevenueCat's policies</td></tr>
+        </tbody>
+    </table>
+    <p>Questions to the AI expert pass a word filter on our server before they reach the AI. Abusive messages are not sent to the AI. AI answers are labeled as AI, and our server filters out statements that a bag is genuine or fake.</p>
+
+    <h2>4. What stays on your iPhone</h2>
+    <p>Photos and results in «Buying», your chat with the expert, the price you paid for your own bag and the prices you last saw stay on your iPhone and are not sent to our server. They are deleted when you remove the bag or use «Delete all my data».</p>
+
+    <h2>5. Service providers</h2>
     <ul>
-        <li>Scan history (brand-model label, checkpoint findings, timestamps, case ID)</li>
-        <li>Photos you choose to save to a saved report</li>
-        <li>Report metadata you enter (listing price, condition pills, notes, message to buyer)</li>
-        <li>Favorites list and filter selections</li>
-        <li>Onboarding completion status, disclaimer acceptance, preference toggles (notifications, haptics)</li>
-        <li>Weekly scan quota counter</li>
+        <li><strong>Cloudflare</strong> (United States and its global network) — hosting of our server, database and photo storage.</li>
+        <li><strong>OpenAI</strong> (United States) — reading bag photos and listing screenshots. We send requests with storage turned off. OpenAI states that API data is not used to train its models by default; it may keep service data for a limited time under its <a href="https://platform.openai.com/docs/guides/your-data">API data terms</a> and <a href="https://openai.com/policies/privacy-policy/">privacy policy</a>.</li>
+        <li><strong>DeepSeek</strong> (People's Republic of China) — AI expert answers and listing drafts. Data is processed in China under DeepSeek's <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html">privacy policy</a>.</li>
+        <li><strong>Context.dev</strong> — reading public marketplace pages for prices (brand, model and size only).</li>
+        <li><strong>Apple</strong> and <strong>RevenueCat</strong> (United States) — subscriptions and restoring purchases.</li>
     </ul>
-    <p>No account is required. No user profile, name, email, or identifying information is collected.</p>
+    <p>Zero data retention with OpenAI or DeepSeek is not confirmed for this app. We do not share your data with anyone else, and we do not sell it.</p>
 
-    <h2>3. Data Sent to External Services</h2>
-    <p>VeriBag connects to the following services to provide core functionality:</p>
+    <h2>6. If you open a seller's VeriBag page</h2>
+    <p>Seller pages (links and QR codes) show the photos and details the seller chose to publish. To tell the seller how many times the page was opened and which photos were viewed, we count opens with a one-day fingerprint made from a hash of the IP address, browser and link. We never store the IP address or browser details themselves, and we use no cookies. If you ask the seller for a photo of a specific spot, we record only which spot was requested. This data is deleted when the seller deletes the card.</p>
+
+    <h2>7. What we do not do</h2>
     <ul>
-        <li><strong>OpenAI API</strong> (via our Cloudflare Workers proxy at <code>veribag-worker.workers.dev</code>) — for AI-assisted consistency analysis of the photos you submit. Images are transmitted for the duration of the scan only and are not stored on our servers after the response is returned. Queries are not linked to your identity.</li>
-        <li><strong>Supabase</strong> — when you choose to generate a shareable QR verify link, the non-photo findings (case ID, checkpoint statuses, reasoning notes, market comparables, signed SHA-256 hash) are stored in a public-read record so that a buyer scanning the QR can load the verify page. Private scans are never uploaded. You can revoke a verify link by deleting the scan from your Library.</li>
-        <li><strong>eBay Browse API</strong> — for market price comparables. Only the brand-model label is sent. No personal information.</li>
+        <li>No advertising, no ad or analytics SDKs, no tracking across apps or websites.</li>
+        <li>No selling or renting of personal data.</li>
+        <li>We do not train our own AI models on your data.</li>
+        <li>VeriBag does not access your location, contacts or photo library beyond the photos you pick or take.</li>
     </ul>
-    <p>No personal information, device identifier, or other app data is sent to these services.</p>
 
-    <h2>4. Subscriptions</h2>
-    <p>Subscription purchases are managed by <strong>RevenueCat</strong>, a third-party subscription management service. RevenueCat receives:</p>
+    <h2>8. Your choices and deleting data</h2>
     <ul>
-        <li>An anonymous device identifier generated by RevenueCat</li>
-        <li>Subscription status (active, trial, expired)</li>
-        <li>Product identifier of the purchased tier (Weekly / Annual / Lifetime)</li>
+        <li><strong>Revoke consent.</strong> Settings → Access and data → «Revoke consent». Nothing new is sent after that; your saved cards stay viewable and deletable.</li>
+        <li><strong>Delete one card.</strong> Removes its photos, details, link, photo requests, personal links and open counts.</li>
+        <li><strong>Remove a listing or a bag</strong> from your list in «Buying» to delete what was read from it.</li>
+        <li><strong>Delete all my data.</strong> Settings → Access and data. We delete every card, photo, public link, saved listing details, cached answer, consent record and request count tied to your device key, and the app clears its files on your iPhone. Links you shared stop working. Copies a buyer already downloaded cannot be recalled. Your subscription is not affected; manage it in iPhone Settings › your name › Subscriptions.</li>
+        <li>You can also email us to access or delete your data: <a href="mailto:loveykovl@gmail.com">loveykovl@gmail.com</a>.</li>
     </ul>
-    <p>RevenueCat does not receive any scan history, photos, or handbag data. See <a href="https://www.revenuecat.com/privacy">RevenueCat's Privacy Policy</a> for details.</p>
 
-    <h2>5. Analytics and Tracking</h2>
-    <p><strong>VeriBag does not use any third-party analytics, advertising networks, or tracking SDKs.</strong></p>
-    <p>Only Apple's built-in crash diagnostics are collected if you have them enabled. You can disable these in your device Settings under Privacy &amp; Security → Analytics &amp; Improvements.</p>
+    <h2>9. Your rights</h2>
+    <p>Depending on where you live (for example the EU, the UK or California), you may have the right to access, correct, delete or receive a copy of your data, to object to or restrict processing, and to withdraw consent at any time. We process your data on the basis of your consent and to provide the service you asked for. Because VeriBag uses providers in the United States and China, your data is transferred outside your country. You can contact us at the address below, and you may complain to your local data protection authority.</p>
 
-    <h2>6. Shareable Verify Links</h2>
-    <p>When you generate a shareable QR verify link for a report, the non-photo findings are stored in a Supabase database and served via a public URL at <code>veribag-verify.pages.dev/v/{case-id}</code>. The verify page is marked <code>noindex, nofollow</code> so it does not appear in search-engine results. You control who receives the link. Deleting a report from your Library removes the associated verify record.</p>
+    <h2>10. Security</h2>
+    <p>All traffic is encrypted (HTTPS). Your cards are private until you create a link; a link uses a long random code and can be switched off at any time. Provider keys are kept only on our server, never in the app.</p>
 
-    <h2>7. Children's Privacy</h2>
-    <p>VeriBag is intended for adults (age 12+ per App Store age rating, with Unrestricted Web Access for outgoing verify-link browsing). We do not knowingly collect data from children under 13.</p>
+    <h2>11. Children</h2>
+    <p>VeriBag is not directed at children under 13, and we do not knowingly collect their data.</p>
 
-    <h2>8. Reference-Tool Disclaimer</h2>
-    <p>VeriBag provides photo-based consistency comparison against publicly documented reference patterns (sourced from public guides including Bagaholic, Purseblog, Lollipuff, Yoogi's Closet). It is not intended to authenticate, certify, or guarantee the origin of any item. VeriBag does not represent or act on behalf of any luxury brand.</p>
-    <p><strong>For high-value transactions we strongly recommend pairing any photo-based reference check with a professional physical authentication service.</strong></p>
+    <h2>12. Earlier versions</h2>
+    <p>VeriBag 1.x (the scan version) is described in its own <a href="https://veribag-verify.pages.dev/privacy">earlier policy</a>. Reports created by 1.x scans remain at their verification links; to delete one, email us with the link.</p>
 
-    <h2>9. Data Deletion</h2>
-    <p>Scan history and preferences are stored locally on your device. Deleting the VeriBag app permanently removes all local data. To remove a shareable verify record from our Supabase database, delete the scan from your Library inside the app. Your RevenueCat anonymous ID resets when you reinstall.</p>
+    <h2>13. Changes</h2>
+    <p>When what we send or to whom changes, we update this page and the date above and ask for your consent again in the app.</p>
 
-    <h2>10. Regional Compliance</h2>
-    <p>VeriBag complies with the General Data Protection Regulation (GDPR) for users in the European Economic Area and with the California Consumer Privacy Act (CCPA) for California residents. Because we do not collect personally identifying information, most data-subject rights (access, rectification, portability) are satisfied automatically — you already have full access to all your data on your device.</p>
+    <h2>14. Contact</h2>
+    <p><a href="mailto:loveykovl@gmail.com">loveykovl@gmail.com</a></p>
 
-    <h2>11. Changes to This Policy</h2>
-    <p>If we update this privacy policy, the revised version will be posted on this page with an updated effective date. Material changes will also be surfaced inside the app.</p>
-
-    <h2>12. Contact</h2>
-    <p>Questions about this privacy policy?<br>
-    <a href="mailto:support@veribag.app">support@veribag.app</a></p>
-
-    <p class="disclaimer">
-        VeriBag is an independent reference tool. It is not affiliated with, endorsed by, or sponsored by Louis Vuitton, Chanel, Hermès, Gucci, Prada, Dior, or any other luxury brand. All brand and model names referenced in the app are used nominatively to describe the reference pattern being compared against.
-    </p>
+    <div class="disclaimer">
+        VeriBag is a reference tool. It does not authenticate bags or certify that a bag is genuine, and it is not affiliated with any brand or marketplace. Brand names belong to their owners.
+        <br><a href="terms.html">Terms of Use</a> · <a href="support.html">Support</a>
+    </div>
 </body>
 </html>
