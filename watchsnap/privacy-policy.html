@@ -21,8 +21,9 @@
 </head>
 <body>
     <!-- Updated 2026-11-11 to match the code (worker, China route, price service, iCloud). TO CONFIRM by counsel. -->
+    <!-- Updated 2026-12-20: analytics (PostHog) and install source (Tenjin), branch love8ko/analytics. Publish together with the build that ships them, and set the date to that day. TO CONFIRM by counsel. -->
     <h1>Privacy Policy &mdash; <span class="app-name">WatchSnap</span></h1>
-    <p class="date">Last updated: November 11, 2026</p>
+    <p class="date">Last updated: December 20, 2026</p>
 
     <h2>Overview</h2>
     <p>WatchSnap is made by Loveiko Labs. It helps you identify watches, check them for red flags and see asking prices. This page says what leaves your phone, who receives it and why. The app has no accounts and does not ask for your name or email.</p>
@@ -59,10 +60,14 @@
     <p>To prevent abuse, our server counts scans, red-flag checks, name lookups, chat messages and price checks against an anonymous app ID, your subscription&rsquo;s identifier and a one-way hash of your network address. It also remembers your subscription status for up to 7 days. These records are deleted automatically within about a week. WatchMarket keeps daily counts per anonymous app ID and hourly counts per network-address hash for its own limits; they hold no names. They are deleted automatically: the daily counts after 35 days and the hourly counts after 8 days.</p>
 
     <h2>Subscriptions</h2>
-    <p>Purchases are processed by Apple. RevenueCat (USA) records your purchases and subscription status against an anonymous app ID, and receives your network address when the app talks to it. It starts when you open the app. Our server asks RevenueCat whether your subscription is active, using that ID. We do not receive your payment details.</p>
+    <p>Purchases are processed by Apple. RevenueCat (USA) records your purchases and subscription status against an anonymous app ID, and receives your network address when the app talks to it. It also receives the install ID described under Analytics, an identifier your iPhone issues only to our apps, an Apple Ads attribution token if Apple provides one, and the name of the campaign your install came from. It starts when you open the app. Our server asks RevenueCat whether your subscription is active, using that ID. We do not receive your payment details.</p>
 
-    <h2>Analytics and advertising</h2>
-    <p>WatchSnap does not use advertising networks, analytics SDKs or tracking.</p>
+    <h2>Analytics and where installs come from</h2>
+    <p>From the first time you open it, the app sends usage events to PostHog (USA), our analytics provider: that the app was opened, which intro screens and subscription offers were shown, the options you tap on intro questions (such as whether you are buying, selling or have inherited a watch) and which plan you picked, whether a purchase went through, was cancelled or failed, that you agreed on the consent screen, that a photo was taken for a scan, and whether the scan worked, with the brand it found or the error text. Each event carries a random install ID created on your device, a session ID, the app version, your iPhone model and iOS version, your language and time zone, and the country and city derived from your network address; PostHog is set not to store the address itself. Photos, messages, watch models and watch prices are not sent.</p>
+    <p>Tenjin (USA) tells us which of our links or Apple Ads campaigns an install came from. The app sends it the same install ID, an identifier your iPhone issues only to our apps, your iPhone model, iOS version, language, time zone and country, how often and how long the app was used, four milestones (intro finished, offer shown, subscription started, watch scanned) and, if Apple provides one, an Apple Ads attribution token. Tenjin receives your network address and may use it to match a tap on one of our links to the install. The app saves the campaign name Tenjin returns and adds it to the events above and to your RevenueCat record.</p>
+    <p>RevenueCat sends your subscription events (trial started, purchase, renewal, cancellation, refund, with the product and price) to PostHog, and through our server on Cloudflare to Tenjin, so that revenue can be tied to the same install ID. For this the app also gives RevenueCat its bundle identifier, app version and iOS version.</p>
+    <p>You can turn this off in the app under Settings &rarr; Your data &rarr; Share app analytics. The app then stops sending events to PostHog and Tenjin, and removes the links between your RevenueCat record and them; RevenueCat keeps recording your subscription, because the app needs it to work.</p>
+    <p>WatchSnap does not show ads, does not read your advertising identifier and does not ask for permission to track you. PostHog, Tenjin and RevenueCat keep this data for the periods set by their own terms.</p>
 
     <h2>Your choices</h2>
     <p>You can withdraw your consent in Settings. Scans, red-flag checks, name lookups, chat, listing drafts, price checks and the weekly list then stop, and your saved watches stay on your device. You can stop the iCloud copy or delete it in Settings under Your data. Deleting the app removes the data stored on your device but not the iCloud copy, so delete that copy first if you want it gone.</p>
@@ -71,7 +76,7 @@
     <p>Because there are no accounts, most of your data is on your device or in your iCloud, where you control it. To delete or correct anything held by our services, or to ask about it, write to us at the address below and include the install ID shown at the bottom of the email that opens from Settings &rarr; Write to us. We will remove what we can link to that ID. Data held by an AI provider or another provider named on this page follows that provider&rsquo;s own rules.</p>
 
     <h2>Your rights</h2>
-    <p>Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal data, to object to its use, and to complain to your data protection authority. We process your data with your consent and to provide the app you subscribed to. For anything we or our providers hold, contact us below.</p>
+    <p>Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal data, to object to its use, and to complain to your data protection authority. We process your data with your consent and to provide the app you subscribed to; analytics and install measurement rest on our legitimate interest in understanding how the app is found and used, and you can object to them by writing to us. For anything we or our providers hold, contact us below.</p>
 
     <h2>International transfers</h2>
     <p>The providers named above process data in the United States and, for chat, listing drafts and phones set to mainland China, in China. These countries may not offer the same protections as your own.</p>
